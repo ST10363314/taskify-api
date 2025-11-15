@@ -1,0 +1,19 @@
+name: Send Daily Task Notifications
+
+on:
+  schedule:
+    # This runs at 7:00 AM UTC every day.
+    # Adjust the time as needed. '0 7 * * *' is 7 AM. '0 13 * * *' is 1 PM.
+    - cron: '0 7 * * *'
+  # Allows you to run this workflow manually from the Actions tab for testing
+  workflow_dispatch:
+
+jobs:
+  send-notifications:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger the notification API endpoint
+        run: |
+          curl --request GET \
+          --url '${{ secrets.API_URL }}' \
+          --header 'Authorization: Bearer ${{ secrets.CRON_SECRET }}'
